@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* RT Perfumes brand design tokens */
+@theme {
+  --color-obsidian: #080706;
+  --color-charcoal: #14100E;
+  --color-rose-gold: #B98C73;
+  --color-champagne: #D7BEA2;
+  --color-ivory: #EFE5D8;
+
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+:root {
+  --rt-obsidian: #080706;
+  --rt-charcoal: #14100E;
+  --rt-rose-gold: #B98C73;
+  --rt-champagne: #D7BEA2;
+  --rt-ivory: #EFE5D8;
+
+  --ease-luxury: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body {
+  background-color: var(--rt-obsidian);
+  color: var(--rt-ivory);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--rt-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rt-charcoal);
+  border: 2px solid var(--rt-obsidian);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rt-rose-gold);
+}
+
+/* Fine champagne divider */
+.divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rt-champagne) 20% 80%,
+    transparent
+  );
+  border: none;
+  margin: 0;
+}
+
+/* Label style */
+.label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rt-rose-gold);
+}
+
+/* Section heading */
+.section-headline {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
