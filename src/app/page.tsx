@@ -11,7 +11,7 @@ const products = [
   { name: "Day By Remvella", line: "THE SIGNATURE EDITION", family: "A considered signature", image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1100&q=88", number: "01", tag: "FOR HIM" },
   { name: "Coco By Remvella", line: "THE PRIVATE COLLECTION", family: "An unforgettable impression", image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1100&q=88", number: "02", tag: "FOR HER" },
 ];
-const reveal = { hidden: { opacity: 0, y: 42 }, visible: { opacity: 1, y: 0, transition: { duration: .85, ease: [0.22,1,0.36,1] } } };
+const reveal = { hidden: { opacity: 0, y: 42 }, visible: { opacity: 1, y: 0, transition: { duration: .85, ease: "easeOut" } } };
 
 function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   return <motion.div className={className} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .16 }} transition={{ delay }}>{children}</motion.div>;
