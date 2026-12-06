@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, MessageCircle, Sparkles } from "lucide-react";
 
 const WA = "https://wa.me/923143004002?text=";
 const ask = (name = "") => WA + encodeURIComponent(name ? `Assalam-o-Alaikum, I would like to enquire about ${name} from RT Perfumes. Please share the details and availability.` : "Assalam-o-Alaikum, please share the RT Perfumes catalogue and ordering details.");
@@ -85,7 +85,7 @@ export default function Home() {
 
       <section className="closing-section" id="contact"><div className="closing-image"/><div className="closing-content"><Reveal><span className="eyebrow light">YOUR NEXT SIGNATURE STARTS HERE</span><h2>Find the scent<br/><em>that stays.</em></h2><p>Begin your RT Perfumes experience. Enquire for the latest collection, availability and ordering details.</p><a className="button-light" href={ask()} target="_blank" rel="noreferrer"><MessageCircle size={16}/> ENQUIRE ON WHATSAPP <ArrowUpRight size={15}/></a></Reveal></div><span className="closing-mark">RT</span></section>
 
-      <footer className="editorial-footer"><div className="footer-main"><a className="footer-brand" href="#top"><span>RT</span><strong>RT PERFUMES</strong><small>WHERE ELEGANCE BECOMES IDENTITY</small></a><div className="footer-note">A fragrance is the<br/><em>art of being remembered.</em></div><div className="footer-links"><span className="eyebrow">EXPLORE</span><a href="#collections">Collections</a><a href="#fragrances">Fragrances</a><a href="#story">Our story</a><a href="#contact">Contact</a></div><div className="footer-links"><span className="eyebrow">CONNECT</span><a href={ask()} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={12}/></a><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram <Instagram size={12}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RT PERFUMES. ALL RIGHTS RESERVED.</span><span>CRAFTED WITH INTENTION.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+      <footer className="editorial-footer"><div className="footer-main"><a className="footer-brand" href="#top"><span>RT</span><strong>RT PERFUMES</strong><small>WHERE ELEGANCE BECOMES IDENTITY</small></a><div className="footer-note">A fragrance is the<br/><em>art of being remembered.</em></div><div className="footer-links"><span className="eyebrow">EXPLORE</span><a href="#collections">Collections</a><a href="#fragrances">Fragrances</a><a href="#story">Our story</a><a href="#contact">Contact</a></div><div className="footer-links"><span className="eyebrow">CONNECT</span><a href={ask()} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={12}/></a><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={12}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RT PERFUMES. ALL RIGHTS RESERVED.</span><span>CRAFTED WITH INTENTION.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
     </main>
   );
 }
