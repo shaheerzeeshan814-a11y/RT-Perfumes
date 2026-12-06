@@ -1,4 +1,15 @@
 @import "tailwindcss";
+@theme inline {
+  --color-obsidian: #090706;
+  --color-charcoal: #100b08;
+  --color-ivory: #e9ddca;
+  --color-champagne: #e2c396;
+  --color-rose-gold: #c39a62;
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+}
+.label{display:inline-block;color:var(--gold-pale);font-size:8px;letter-spacing:.24em;text-transform:uppercase}
+
 :root{--night:#090706;--night-2:#100b08;--paper:#e9ddca;--paper-dim:#c2b29d;--gold:#c39a62;--gold-pale:#e2c396;--wine:#5b1720;--line:rgba(207,169,119,.27);--display:var(--font-cormorant);--ui:var(--font-dm-sans)}
 *{box-sizing:border-box}
 html{background:var(--night);scroll-behavior:smooth;scroll-padding-top:110px}
