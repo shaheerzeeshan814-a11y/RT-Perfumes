@@ -8,8 +8,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, MessageCircle, Sparkles }
 const WA = "https://wa.me/923143004002?text=";
 const ask = (name = "") => WA + encodeURIComponent(name ? `Assalam-o-Alaikum, I would like to enquire about ${name} from RT Perfumes. Please share the details and availability.` : "Assalam-o-Alaikum, please share the RT Perfumes catalogue and ordering details.");
 const products = [
-  { name: "Day By Remvella", line: "THE SIGNATURE EDITION", family: "A considered signature", image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1100&q=88", number: "01", tag: "FOR HIM" },
-  { name: "Coco By Remvella", line: "THE PRIVATE COLLECTION", family: "An unforgettable impression", image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1100&q=88", number: "02", tag: "FOR HER" },
+  { name: "Day By Remvella", line: "THE SIGNATURE EDITION", family: "A considered signature", image: "/images/rt-packaging.webp", number: "01", tag: "FOR HIM" },
+  { name: "Coco By Remvella", line: "THE PRIVATE COLLECTION", family: "An unforgettable impression", image: "/images/rt-her.webp", number: "02", tag: "FOR HER" },
 ];
 const reveal = { hidden: { opacity: 0, y: 42 }, visible: { opacity: 1, y: 0, transition: { duration: .85 } } };
 

@@ -14,3 +14,79 @@
 @keyframes heroDrift{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.09) translateY(-1.2%)}}@media(max-width:900px){.editorial-hero{grid-template-columns:1fr;padding:0 6vw 60px}.hero-copy{padding:85px 0 70px;min-height:580px}.hero-art{margin:0 -6vw;min-height:540px}.hero-index{bottom:28px;right:0}.scroll-cue{bottom:17px}.section-top{gap:35px}.collection-tile{height:490px}.product-visual{height:410px}.story-copy{padding:80px 7vw}.footer-main{grid-template-columns:1fr 1fr}.footer-note{padding-top:0}}
 @media(max-width:640px){.announcement{font-size:7px;letter-spacing:.14em}.editorial-nav{height:72px;padding:0 5vw}.mobile-menu{display:block;border:0;background:none;padding:7px;color:var(--ink)}.wordmark{margin-right:auto;margin-left:12px}.monogram{width:36px;height:36px;font-size:23px}.wordmark small{font-size:6px}.desktop-links{display:none}.nav-cta{padding:11px 12px;font-size:8px}.mobile-panel{display:flex;position:absolute;top:72px;left:0;right:0;background:var(--paper);padding:26px 7vw 32px;flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}.mobile-panel a{font:400 27px var(--serif)}.editorial-hero{padding:0 6vw 58px}.hero-copy{min-height:510px;padding:65px 0 70px}.editorial-hero h1{font-size:clamp(55px,16vw,84px);margin:28px 0 20px}.hero-copy>p{font-size:12px;max-width:330px}.hero-actions{gap:18px;flex-wrap:wrap}.button-dark{padding:15px 16px;font-size:8px}.text-link{font-size:8px}.hero-art{min-height:450px}.hero-stamp{width:90px;height:90px;right:8%;top:10%}.hero-stamp span{font-size:29px}.hero-index{font-size:7px}.scroll-cue{font-size:7px}.intro-band{padding:95px 7vw 105px}.intro-band h2{font-size:36px}.collection-section,.fragrance-section{padding:90px 6vw}.section-top,.fragrance-heading{display:block}.section-top>div:nth-child(2){margin-top:25px}.section-top h2,.fragrance-heading h2,.story-copy h2{font-size:46px}.collection-grid,.product-grid{grid-template-columns:1fr;gap:18px}.collection-tile{height:500px}.fragrance-heading{margin-bottom:30px}.filter-tabs{margin-top:28px;width:max-content;gap:18px}.product-visual{height:440px}.product-info h3{font-size:25px}.product-enquire{font-size:7px}.story-section{grid-template-columns:1fr}.story-image{min-height:420px}.story-copy{padding:80px 7vw 90px}.values-strip{padding:85px 7vw}.values-grid{grid-template-columns:1fr;gap:12px;margin-top:35px}.values-grid>div{padding:23px 5px}.values-grid h3{margin:13px 0 4px}.closing-section{min-height:560px}.closing-content{padding:90px 7vw}.closing-content h2{font-size:66px}.closing-mark{font-size:230px;right:2vw;bottom:-50px}.editorial-footer{padding:60px 7vw 22px}.footer-main{grid-template-columns:1fr 1fr;gap:45px 25px;padding-bottom:55px}.footer-note{font-size:20px}.footer-bottom{flex-wrap:wrap;line-height:1.7}.footer-bottom span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* RT Perfumes — floating identity bar and supplied campaign imagery */
+html { scroll-padding-top: 118px; }
+.editorial-nav {
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1240px, calc(100% - 8vw));
+  height: 76px;
+  padding: 0 clamp(18px, 4vw, 52px);
+  z-index: 60;
+  background: rgba(242, 238, 231, .90);
+  border: 1px solid rgba(167, 139, 100, .34);
+  border-radius: 999px;
+  box-shadow: 0 14px 40px rgba(30, 23, 18, .13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.editorial-nav.is-scrolled {
+  top: 12px;
+  height: 68px;
+  border-color: rgba(167, 139, 100, .30);
+  background: rgba(242, 238, 231, .95);
+  box-shadow: 0 12px 32px rgba(30, 23, 18, .15);
+}
+.hero-photo {
+  background: url('/images/rt-hero.webp') center 42% / cover no-repeat;
+}
+.him-image {
+  background-image: linear-gradient(0deg, rgba(22,19,15,.75), transparent 65%), url('/images/rt-him.webp');
+}
+.her-image {
+  background-image: linear-gradient(0deg, rgba(36,25,22,.70), transparent 65%), url('/images/rt-her.webp');
+}
+.story-photo {
+  background: url('/images/rt-story.webp') center 35% / cover no-repeat;
+  filter: saturate(.78);
+}
+.closing-image {
+  background: linear-gradient(90deg, rgba(31,27,23,.88), rgba(31,27,23,.40)), url('/images/rt-house.webp') center / cover no-repeat;
+  filter: saturate(.76);
+}
+.intro-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.intro-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/images/rt-brand-poster.webp') center 43% / cover no-repeat;
+  opacity: .10;
+  filter: grayscale(.28);
+}
+@media (max-width: 640px) {
+  .editorial-nav {
+    top: 40px;
+    width: calc(100% - 24px);
+    height: 64px;
+    padding: 0 5vw;
+  }
+  .editorial-nav.is-scrolled {
+    top: 9px;
+    height: 60px;
+  }
+  .mobile-panel {
+    top: calc(100% + 8px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 20px 48px rgba(30,23,18,.16);
+  }
+}
