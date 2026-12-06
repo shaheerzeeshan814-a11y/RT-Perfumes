@@ -1,5 +1,3 @@
-import { formatPricePKR } from "@/lib/utils";
-
 export type Product = {
   id: string;
   name: string;
@@ -22,43 +20,31 @@ export type Product = {
 export const PRODUCTS: Product[] = [
   {
     id: "rt-001",
-    name: "Obsidian Nocturne",
+    name: "Day By Remvella",
     collection: "him",
-    slug: "obsidian-nocturne",
-    description:
-      "A deep, nocturnal fragrance built around aged oud, smoky resins and black amber. Temporary placeholder — official description to be supplied by RT Perfumes.",
-    fragranceFamily: "Oriental Woody",
-    notes: {
-      top: ["Bergamot", "Black Pepper"],
-      middle: ["Oud", "Incense", "Rose"],
-      base: ["Amber", "Musk", "Vanilla"],
-    },
-    sizes: [{ ml: 50, price: 18500 }, { ml: 100, price: 31000 }],
-    image: "/images/products/obsidian-nocturne.jpg",
-    gallery: ["/images/products/obsidian-nocturne.jpg"],
+    slug: "day-by-remvella",
+    description: "A signature from the RT Perfumes collection. Enquire directly for the official fragrance profile, available sizes and current price.",
+    fragranceFamily: "Details on enquiry",
+    sizes: [],
+    image: "/images/rt-packaging.webp",
+    gallery: ["/images/rt-packaging.webp"],
     isPlaceholder: true,
     featured: true,
   },
   {
     id: "rt-002",
-    name: "Champagne Rose",
+    name: "Coco By Remvella",
     collection: "her",
-    slug: "champagne-rose",
-    description:
-      "An expressive floral centered on Bulgarian rose, peony and a whisper of champagne accord. Temporary placeholder — official description to be supplied by RT Perfumes.",
-    fragranceFamily: "Floral",
-    notes: {
-      top: ["Lychee", "Bergamot"],
-      middle: ["Bulgarian Rose", "Peony", "Jasmine"],
-      base: ["Musk", "Amberwood", "Vanilla"],
-    },
-    sizes: [{ ml: 50, price: 19500 }, { ml: 100, price: 33000 }],
-    image: "/images/products/champagne-rose.jpg",
-    gallery: ["/images/products/champagne-rose.jpg"],
+    slug: "coco-by-remvella",
+    description: "A signature from the RT Perfumes collection. Enquire directly for the official fragrance profile, available sizes and current price.",
+    fragranceFamily: "Details on enquiry",
+    sizes: [],
+    image: "/images/rt-her.webp",
+    gallery: ["/images/rt-her.webp"],
     isPlaceholder: true,
     featured: true,
   },
 ];
 
 export const PLACEHOLDER_NOTICE =
-  "All products, prices and descriptions shown above are temporary placeholders. They will be replaced with the official RT Perfumes catalogue once supplied.";
+  "Official fragrance notes, available sizes, prices and stock are confirmed directly by RT Perfumes during enquiry.";
