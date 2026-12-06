@@ -1,5 +1,7 @@
 "use client";
 
+import "./cinematic.css";
+
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Menu, X, MessageCircle } from "lucide-react";
