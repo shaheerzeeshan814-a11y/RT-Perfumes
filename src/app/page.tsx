@@ -1,87 +1,324 @@
 "use client";
+
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Menu, X, MessageCircle } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Menu,
+  MessageCircle,
+  X,
+} from "lucide-react";
 
-const WA="https://wa.me/923143004002?text=";
-const enquiry=(product?:string)=>WA+encodeURIComponent(product?`Assalam-o-Alaikum, I would like to enquire about ${product} from RT Perfumes. Please share the details and availability.`:"Assalam-o-Alaikum, please share the RT Perfumes catalogue and ordering details.");
-function Reveal({children,className="",delay=0}:{children:ReactNode;className?:string;delay?:number}){
- return <motion.div className={className} initial={{opacity:0,y:38}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.17}} transition={{duration:.85,delay,ease:[.22,.7,.2,1]}}>{children}</motion.div>;
+const WHATSAPP = "https://wa.me/923143004002?text=";
+const enquiry = (product?: string) =>
+  WHATSAPP +
+  encodeURIComponent(
+    product
+      ? `Assalam-o-Alaikum, I would like to enquire about ${product} by RT Perfumes. Please share the details and availability.`
+      : "Assalam-o-Alaikum, please share the RT Perfumes catalogue and ordering details.",
+  );
+
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 34 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.9, delay, ease: [0.22, 0.7, 0.2, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
 }
-function NumberLine({n,children}:{n:string;children:ReactNode}){return <div className="number-line"><span>{n}</span>{children}</div>}
 
-export default function Home(){
- const [menu,setMenu]=useState(false),[scrolled,setScrolled]=useState(false);
- useEffect(()=>{const f=()=>setScrolled(window.scrollY>36);window.addEventListener("scroll",f,{passive:true});f();return()=>window.removeEventListener("scroll",f)},[]);
- const nav=<><a href="#collections" onClick={()=>setMenu(false)}>Collections</a><a href="#fragrances" onClick={()=>setMenu(false)}>The fragrances</a><a href="#house" onClick={()=>setMenu(false)}>The house</a></>;
- return <main className="rt-world" id="top">
-  <header className={`world-nav ${scrolled?"scrolled":""}`}>
-   <button className="nav-menu-button" aria-label="Toggle navigation" onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button>
-   <a className="nav-mark" href="#top"><span>RT</span><small>PERFUMES</small></a>
-   <nav className="nav-links">{nav}</nav>
-   <a className="nav-order" href={enquiry()} target="_blank" rel="noreferrer"><span>ENQUIRE</span><ArrowUpRight size={15}/></a>
-   <AnimatePresence>{menu&&<motion.nav className="nav-mobile" initial={{opacity:0,y:-12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}}>{nav}<a href={enquiry()} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={14}/></a></motion.nav>}</AnimatePresence>
-  </header>
+const navItems = [
+  { label: "Collections", href: "#collections" },
+  { label: "The signatures", href: "#signatures" },
+  { label: "Our house", href: "#house" },
+];
 
-  <section className="world-hero">
-   <img className="hero-image" src="/images/rt-hero.webp" alt="RT Perfumes — a fragrance still life"/>
-   <div className="hero-overlay"/>
-   <div className="hero-topline"><span>THE HOUSE OF RT</span><span>FRAGRANCE / OBJECT / MEMORY</span></div>
-   <div className="hero-composition">
-    <Reveal><p className="hero-kicker"><i/> WHERE ELEGANCE BECOMES IDENTITY</p></Reveal>
-    <Reveal delay={.12}><h1>A presence<br/>that <em>lingers.</em></h1></Reveal>
-    <Reveal delay={.24}><p className="hero-description">A signature is not announced.<br/>It is remembered.</p></Reveal>
-    <Reveal delay={.32}><a className="hero-discover" href="#collections"><span>DISCOVER THE WORLD OF RT</span><b><ArrowDown size={16}/></b></a></Reveal>
-   </div>
-   <div className="hero-side-index"><span>01</span><i/><span>THE SIGNATURE EDITION</span></div>
-   <div className="hero-bottomline"><span>PAKISTAN</span><span>SCENT AS SELF-EXPRESSION</span><span>EST. RT</span></div>
-  </section>
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  <section className="manifesto-section">
-   <div className="manifesto-meta"><span>AN INTRODUCTION</span><span>01 — 04</span></div>
-   <Reveal className="manifesto-content"><h2>Not simply worn.<br/><em>Entirely felt.</em></h2><div className="manifesto-aside"><span className="gold-rule"/><p>There are things that stay after a moment has passed. A feeling. A memory. A trace in the air. RT Perfumes is made for that part of you.</p><a href="#house">THE RT POINT OF VIEW <ArrowUpRight size={14}/></a></div></Reveal>
-   <div className="manifesto-watermark" aria-hidden="true">RT</div>
-  </section>
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 28);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
-  <section className="collection-section" id="collections">
-   <div className="section-lead"><span>02 / THE COLLECTIONS</span><h2>Two worlds.<br/><em>One signature.</em></h2><p>Distinct expressions, each with its own presence.</p></div>
-   <div className="collection-visuals">
-    <a className="collection-visual men-visual" href="/him"><img src="/images/rt-him.webp" alt="Men's fragrance collection"/><span className="visual-shade"/><span className="collection-number">01 / FOR HIM</span><span className="collection-title">Bold<br/><em>by nature.</em></span><span className="collection-link">ENTER THE COLLECTION <ArrowUpRight size={15}/></span><span className="vertical-word">MASCULINE</span></a>
-    <a className="collection-visual women-visual" href="/her"><img src="/images/rt-her.webp" alt="Women's fragrance collection"/><span className="visual-shade"/><span className="collection-number">02 / FOR HER</span><span className="collection-title">Softness<br/><em>with presence.</em></span><span className="collection-link">ENTER THE COLLECTION <ArrowUpRight size={15}/></span><span className="vertical-word">FEMININE</span></a>
-   </div>
-  </section>
+  return (
+    <main className="rt-editorial" id="top">
+      <header className={`rt-header ${scrolled ? "is-scrolled" : ""}`}>
+        <button
+          className="rt-menu-toggle"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={19} /> : <Menu size={19} />}
+        </button>
+        <a className="rt-wordmark" href="#top" aria-label="RT Perfumes home">
+          <span>RT</span>
+          <small>PERFUMES</small>
+        </a>
+        <nav className="rt-desktop-nav" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <a className="rt-header-cta" href={enquiry()} target="_blank" rel="noreferrer">
+          <span>ENQUIRE</span>
+          <ArrowUpRight size={15} />
+        </a>
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              className="rt-mobile-nav"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.22 }}
+            >
+              {navItems.map((item) => (
+                <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                  {item.label}
+                  <ArrowUpRight size={15} />
+                </a>
+              ))}
+              <a href={enquiry()} target="_blank" rel="noreferrer">
+                Enquire on WhatsApp <ArrowUpRight size={15} />
+              </a>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </header>
 
-  <section className="fragrance-section" id="fragrances">
-   <div className="fragrance-heading"><div><span className="eyebrow">03 / THE FRAGRANCE WARDROBE</span><h2>Meet the<br/><em>signatures.</em></h2></div><p>Two names from the RT collection.<br/>Each one begins a different story.</p></div>
-   <article className="fragrance-row fragrance-day">
-    <div className="fragrance-image"><img src="/images/rt-packaging.webp" alt="Day By Remvella by RT Perfumes"/><span className="image-serial">RT — 001</span><span className="image-note">THE SIGNATURE EDITION</span></div>
-    <div className="fragrance-copy"><span className="fragrance-index">01 / DAY</span><div><span className="eyebrow">FOR HIM</span><h3>Day <em>By</em><br/>Remvella</h3><p>A daily signature with a distinctive point of view. Made for the moments that become your own.</p><a className="fragrance-cta" href={enquiry("Day By Remvella")} target="_blank" rel="noreferrer">ENQUIRE ABOUT DAY <ArrowUpRight size={15}/></a></div><span className="fragrance-vertical">DAY BY REMVELLA</span></div>
-   </article>
-   <article className="fragrance-row fragrance-coco">
-    <div className="fragrance-copy"><span className="fragrance-index">02 / COCO</span><div><span className="eyebrow">FOR HER</span><h3>Coco <em>By</em><br/>Remvella</h3><p>A softer kind of statement. An intimate presence that leaves the moment a little more memorable.</p><a className="fragrance-cta" href={enquiry("Coco By Remvella")} target="_blank" rel="noreferrer">ENQUIRE ABOUT COCO <ArrowUpRight size={15}/></a></div><span className="fragrance-vertical">COCO BY REMVELLA</span></div>
-    <div className="fragrance-image"><img src="/images/rt-her.webp" alt="Coco By Remvella by RT Perfumes"/><span className="image-serial">RT — 002</span><span className="image-note">THE PRIVATE COLLECTION</span></div>
-   </article>
-   <p className="catalogue-footnote">For current availability, sizes and pricing, enquire directly with RT Perfumes.</p>
-  </section>
+      <section className="rt-hero">
+        <img
+          className="rt-hero-photo"
+          src="/images/rt-hero.webp"
+          alt="A dark, sculptural RT Perfumes fragrance still life"
+          fetchPriority="high"
+        />
+        <div className="rt-hero-vignette" />
+        <div className="rt-hero-top">
+          <span>THE HOUSE OF RT</span>
+          <span>FRAGRANCE AS A FORM OF IDENTITY</span>
+        </div>
+        <div className="rt-hero-copy">
+          <Reveal>
+            <span className="rt-eyebrow"><i /> WHERE ELEGANCE BECOMES IDENTITY</span>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h1>
+              Leave
+              <br />
+              <em>your</em> mark.
+            </h1>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <p>
+              Some things are noticed.
+              <br />
+              Others are remembered.
+            </p>
+          </Reveal>
+          <Reveal delay={0.3}>
+            <a className="rt-hero-link" href="#collections">
+              EXPLORE THE COLLECTION <span><ArrowDown size={16} /></span>
+            </a>
+          </Reveal>
+        </div>
+        <div className="rt-hero-index"><span>01</span><i /><span>THE SIGNATURE EDITION</span></div>
+        <div className="rt-hero-bottom">
+          <span>RT PERFUMES</span>
+          <span>MADE TO BE REMEMBERED</span>
+          <span>PAKISTAN</span>
+        </div>
+        <div className="rt-hero-monogram" aria-hidden="true">RT</div>
+      </section>
 
-  <section className="house-section" id="house">
-   <div className="house-picture"><img src="/images/rt-story.webp" alt="A sculptural perfume still life from the RT Perfumes house"/><span className="house-image-caption">THE HOUSE OF RT · A STUDY IN PRESENCE</span></div>
-   <div className="house-copy"><div className="house-top"><span>04 / THE HOUSE</span><span>OUR STORY</span></div><Reveal><h2>More than<br/>a fragrance.<br/><em>A feeling.</em></h2><p>RT Perfumes was born from a simple belief — that fragrance is a personal language. One that speaks quietly, but stays with you.</p><p>Every signature is an invitation to express yourself with confidence, elegance and intention.</p><a href="/story" className="house-link">READ THE STORY <ArrowUpRight size={15}/></a></Reveal><div className="house-signoff">Where Elegance Becomes Identity</div></div>
-  </section>
+      <section className="rt-manifesto">
+        <div className="rt-section-index"><span>01 / THE PHILOSOPHY</span><span>A QUIETER KIND OF LUXURY</span></div>
+        <div className="rt-manifesto-grid">
+          <Reveal className="rt-manifesto-heading">
+            <span className="rt-eyebrow">A PERSONAL SIGNATURE</span>
+            <h2>
+              The art of
+              <br />
+              <em>being remembered.</em>
+            </h2>
+          </Reveal>
+          <Reveal className="rt-manifesto-note" delay={0.12}>
+            <span className="rt-gold-line" />
+            <p>
+              Fragrance is more than the final detail. It is a feeling, a
+              presence, a small part of a moment that stays long after it has
+              passed.
+            </p>
+            <a href="#house">DISCOVER THE RT POINT OF VIEW <ArrowUpRight size={14} /></a>
+          </Reveal>
+        </div>
+        <div className="rt-manifesto-watermark" aria-hidden="true">R</div>
+      </section>
 
-  <section className="closing-world">
-   <img src="/images/rt-house.webp" alt=""/>
-   <div className="closing-darken"/>
-   <Reveal className="closing-inner"><span className="eyebrow">YOUR NEXT SIGNATURE</span><h2>Leave a trace<br/><em>worth keeping.</em></h2><p>Discover the RT collection. Ask us about availability and the fragrance that feels like yours.</p><a href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={16}/> BEGIN YOUR ENQUIRY <ArrowUpRight size={15}/></a></Reveal>
-   <span className="closing-giant">RT</span>
-  </section>
+      <section className="rt-collections" id="collections">
+        <div className="rt-collection-heading">
+          <span className="rt-eyebrow">02 / THE COLLECTIONS</span>
+          <h2>Find the feeling<br /><em>that feels like you.</em></h2>
+          <p>Two expressions. Two distinct worlds. One house.</p>
+        </div>
+        <div className="rt-collection-pair">
+          <a className="rt-collection-panel rt-panel-him" href="/him">
+            <img src="/images/rt-him.webp" alt="RT Perfumes collection for him" loading="lazy" />
+            <span className="rt-panel-shade" />
+            <span className="rt-panel-number">COLLECTION 01 / FOR HIM</span>
+            <span className="rt-panel-title">A study in<br /><em>presence.</em></span>
+            <span className="rt-panel-enter">DISCOVER FOR HIM <ArrowUpRight size={16} /></span>
+            <span className="rt-panel-vertical">MASCULINE EXPRESSION</span>
+          </a>
+          <a className="rt-collection-panel rt-panel-her" href="/her">
+            <img src="/images/rt-her.webp" alt="RT Perfumes collection for her" loading="lazy" />
+            <span className="rt-panel-shade" />
+            <span className="rt-panel-number">COLLECTION 02 / FOR HER</span>
+            <span className="rt-panel-title">A softer<br /><em>statement.</em></span>
+            <span className="rt-panel-enter">DISCOVER FOR HER <ArrowUpRight size={16} /></span>
+            <span className="rt-panel-vertical">FEMININE EXPRESSION</span>
+          </a>
+        </div>
+      </section>
 
-  <footer className="world-footer">
-   <div className="footer-emblem"><span>RT</span><small>PERFUMES</small><i/></div>
-   <div className="footer-statement"><p>Where elegance<br/><em>becomes identity.</em></p><span>A fragrance is the art of being remembered.</span></div>
-   <div className="footer-nav-block"><span>DISCOVER</span><a href="#collections">Collections</a><a href="#fragrances">The fragrances</a><a href="#house">Our story</a><a href="/faq">FAQ</a></div>
-   <div className="footer-nav-block"><span>CONNECT</span><a href={enquiry()} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13}/></a><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a><a href="/contact">Contact</a></div>
-   <div className="footer-base"><span>© {new Date().getFullYear()} RT PERFUMES. ALL RIGHTS RESERVED.</span><span>MADE TO BE REMEMBERED.</span><a href="#top">BACK TO TOP ↑</a></div>
-  </footer>
- </main>;
+      <section className="rt-signatures" id="signatures">
+        <div className="rt-signatures-intro">
+          <div>
+            <span className="rt-eyebrow">03 / THE FRAGRANCE WARDROBE</span>
+            <h2>Meet the<br /><em>signatures.</em></h2>
+          </div>
+          <p>Two names from the RT collection.<br />Each one begins a different story.</p>
+        </div>
+
+        <article className="rt-product-story rt-product-day">
+          <div className="rt-product-visual">
+            <img src="/images/rt-packaging.webp" alt="Day By Remvella by RT Perfumes" loading="lazy" />
+            <span className="rt-product-code">RT — 001 / THE SIGNATURE EDITION</span>
+            <span className="rt-product-side">DAY BY REMVELLA</span>
+          </div>
+          <div className="rt-product-info">
+            <span className="rt-product-count">01 — FOR HIM</span>
+            <div>
+              <span className="rt-eyebrow">THE EVERYDAY SIGNATURE</span>
+              <h3>Day <i>By</i><br />Remvella</h3>
+              <p>A daily signature with a distinctive point of view. Made for the moments that become your own.</p>
+              <a href={enquiry("Day By Remvella")} target="_blank" rel="noreferrer">
+                ENQUIRE ABOUT DAY <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <span className="rt-product-ghost">01</span>
+          </div>
+        </article>
+
+        <article className="rt-product-story rt-product-coco">
+          <div className="rt-product-info">
+            <span className="rt-product-count">02 — FOR HER</span>
+            <div>
+              <span className="rt-eyebrow">THE PRIVATE COLLECTION</span>
+              <h3>Coco <i>By</i><br />Remvella</h3>
+              <p>A softer kind of statement. An intimate presence that leaves the moment a little more memorable.</p>
+              <a href={enquiry("Coco By Remvella")} target="_blank" rel="noreferrer">
+                ENQUIRE ABOUT COCO <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <span className="rt-product-ghost">02</span>
+          </div>
+          <div className="rt-product-visual">
+            <img src="/images/rt-her.webp" alt="Coco By Remvella by RT Perfumes" loading="lazy" />
+            <span className="rt-product-code">RT — 002 / THE PRIVATE COLLECTION</span>
+            <span className="rt-product-side">COCO BY REMVELLA</span>
+          </div>
+        </article>
+        <p className="rt-product-footnote">For current availability, sizes and pricing, enquire directly with RT Perfumes.</p>
+      </section>
+
+      <section className="rt-house" id="house">
+        <div className="rt-house-image">
+          <img src="/images/rt-story.webp" alt="The visual world of RT Perfumes" loading="lazy" />
+          <span>THE HOUSE OF RT — A STUDY IN PRESENCE</span>
+        </div>
+        <div className="rt-house-copy">
+          <span className="rt-eyebrow">04 / THE HOUSE</span>
+          <Reveal>
+            <h2>Not just<br />a fragrance.<br /><em>A feeling.</em></h2>
+            <p>
+              RT Perfumes is built around a simple belief: fragrance is a
+              personal language. One that speaks quietly, but stays with you.
+            </p>
+            <p>
+              Every signature is an invitation to express yourself with
+              confidence, elegance and intention.
+            </p>
+            <a href="/story">THE STORY OF RT <ArrowUpRight size={16} /></a>
+          </Reveal>
+          <span className="rt-house-signoff">Where Elegance Becomes Identity</span>
+        </div>
+      </section>
+
+      <section className="rt-last-word">
+        <img src="/images/rt-house.webp" alt="" loading="lazy" />
+        <div className="rt-last-word-shade" />
+        <Reveal className="rt-last-word-copy">
+          <span className="rt-eyebrow">YOUR NEXT SIGNATURE</span>
+          <h2>Make it<br /><em>unmistakably yours.</em></h2>
+          <p>Explore the collection and find the fragrance that feels like your own.</p>
+          <a href={enquiry()} target="_blank" rel="noreferrer">
+            <MessageCircle size={16} /> BEGIN YOUR ENQUIRY <ArrowUpRight size={16} />
+          </a>
+        </Reveal>
+        <span className="rt-last-word-mark" aria-hidden="true">RT</span>
+      </section>
+
+      <footer className="rt-footer">
+        <div className="rt-footer-top">
+          <a className="rt-footer-mark" href="#top"><span>RT</span><small>PERFUMES</small></a>
+          <div className="rt-footer-statement">
+            <p>Where elegance<br /><em>becomes identity.</em></p>
+            <span>A fragrance is the art of being remembered.</span>
+          </div>
+          <div className="rt-footer-links">
+            <span>EXPLORE</span>
+            <a href="#collections">Collections</a>
+            <a href="#signatures">The signatures</a>
+            <a href="/story">Our story</a>
+            <a href="/faq">Frequently asked</a>
+          </div>
+          <div className="rt-footer-links">
+            <span>CONNECT</span>
+            <a href={enquiry()} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={14} /></a>
+            <a href="/contact">Contact RT <ArrowUpRight size={14} /></a>
+          </div>
+        </div>
+        <div className="rt-footer-bottom">
+          <span>© {new Date().getFullYear()} RT PERFUMES. ALL RIGHTS RESERVED.</span>
+          <span>MADE TO BE REMEMBERED.</span>
+          <a href="#top">BACK TO TOP <ArrowDownRight size={13} /></a>
+        </div>
+      </footer>
+    </main>
+  );
 }
