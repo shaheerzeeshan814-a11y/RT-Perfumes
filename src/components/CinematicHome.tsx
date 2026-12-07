@@ -15,7 +15,6 @@ const enquiry = (product?: string) =>
 
 const products = [
   {
-    number: "01",
     name: "Day By Remvella",
     collection: "FOR HIM",
     description: "A distinctive everyday signature.",
@@ -23,7 +22,6 @@ const products = [
     href: "/shop/day-by-remvella",
   },
   {
-    number: "02",
     name: "Coco By Remvella",
     collection: "FOR HER",
     description: "A softer expression of personal style.",
@@ -154,12 +152,8 @@ export default function CinematicHome() {
       </header>
 
       <section className="rs-hero" aria-labelledby="rs-hero-title">
-        <div className="rs-hero-topline">
-          <span>THE HOUSE OF RT</span>
-          <span>FRAGRANCE / FORM / FEELING</span>
-        </div>
-        <div className="rs-hero-copy">
-          <span className="rs-eyebrow rs-hero-kicker"><i /> THE SIGNATURE COLLECTION</span>
+                <div className="rs-hero-copy">
+          <span className="rs-eyebrow rs-hero-kicker">THE SIGNATURE COLLECTION</span>
           <h1 className="rs-hero-title" id="rs-hero-title" aria-label="RT Perfumes">
             <span className="rs-char-line">{Array.from("RT").map((c, i) => <span className="rs-char" key={i}>{c}</span>)}</span>
             <span className="rs-char-line rs-hero-subtitle">{Array.from("PERFUMES").map((c, i) => <span className="rs-char" key={i}>{c}</span>)}</span>
@@ -168,18 +162,14 @@ export default function CinematicHome() {
           <p className="rs-hero-support">A fragrance is more than the final detail. It is the impression that stays.</p>
           <div className="rs-hero-actions">
             <a className="rs-hero-cta" href="#collection">Discover the collection <ArrowUpRight size={15} /></a>
-            <span className="rs-hero-edition"><i /> TWO DISTINCT SIGNATURES</span>
+            <span className="rs-hero-edition">TWO DISTINCT SIGNATURES</span>
           </div>
         </div>
         <div className="rs-hero-visual" aria-label="Day By Remvella fragrance">
           <div className="rs-hero-aura" />
-          <div className="rs-hero-ring" />
           <img className="rs-hero-image" src="/images/day-by-remvella.avif" alt="Day By Remvella by RT Perfumes in amber glass" fetchPriority="high" />
-          <span className="rs-hero-photo-label">01 <i /> DAY BY REMVELLA</span>
         </div>
         <div className="rs-light-leak" />
-        <span className="rs-hero-index">PAKISTAN <i /> RT / 001</span>
-        <div className="rs-hero-bottom"><span>RT PERFUMES</span><span>MADE TO BE REMEMBERED</span><span>01 — 02</span></div>
       </section>
 
       <section className="rs-manifesto">
@@ -199,10 +189,9 @@ export default function CinematicHome() {
         </div>
         <div className="rs-collection-track">
           {products.map((product) => (
-            <article className="rs-product-card" key={product.number}>
+            <article className="rs-product-card" key={product.name}>
               <a className="rs-product-image" href={product.href} aria-label={"Discover " + product.name}>
                 <img src={product.image} alt={product.name + " by RT Perfumes"} loading="lazy" />
-                <span className="rs-product-serial">{product.number} / RT</span>
                 <span className="rs-product-open"><ArrowUpRight size={18} /></span>
               </a>
               <div className="rs-product-name-line">
@@ -220,7 +209,7 @@ export default function CinematicHome() {
         <div className="rs-feature-visual">
           <img src="/images/day-by-remvella.avif" alt="Day By Remvella perfume bottle" loading="lazy" />
           <div className="rs-feature-overlay" />
-          <div className="rs-feature-image-caption"><span>RT / 001</span><span>DAY BY REMVELLA</span></div>
+          <div className="rs-feature-image-caption"><span>DAY BY REMVELLA</span></div>
         </div>
         <div className="rs-feature-copy">
           <span className="rs-eyebrow">FEATURED SIGNATURE · FOR HIM</span>
