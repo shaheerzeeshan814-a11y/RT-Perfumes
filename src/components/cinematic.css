@@ -814,3 +814,59 @@
   .rs-hero { padding-top: 96px; padding-bottom: 8vh; }
   .rs-hero-copy { transform: none; }
 }
+
+
+/* Cinematic espresso-and-amber hero atmosphere */
+.rs-hero {
+  background:
+    radial-gradient(ellipse 42% 76% at 73% 48%, rgba(173, 119, 67, .20) 0%, rgba(112, 67, 39, .11) 34%, transparent 72%),
+    radial-gradient(ellipse 52% 65% at 18% 82%, rgba(94, 43, 29, .22) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% -8%, rgba(120, 87, 54, .12) 0%, transparent 68%),
+    linear-gradient(116deg, #090706 0%, #17100c 43%, #21150e 72%, #090706 100%);
+}
+.rs-hero:before {
+  z-index: -1;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(223, 179, 117, .10), transparent 32%),
+    linear-gradient(90deg, rgba(5, 4, 3, .36), transparent 43%, rgba(5, 4, 3, .18)),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px);
+}
+.rs-hero:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4,3,2,.20), transparent 24%, transparent 72%, rgba(4,3,2,.38)),
+    radial-gradient(ellipse at 50% 48%, transparent 34%, rgba(0,0,0,.34) 100%);
+}
+.rs-hero-aura {
+  width: min(92%, 760px);
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(221, 174, 112, .25) 0%, rgba(168, 111, 63, .13) 30%, rgba(112, 68, 42, .055) 52%, transparent 73%);
+  filter: blur(22px);
+  transform: scale(1.12);
+}
+.rs-hero-visual:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 74%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(207, 160, 102, .10), rgba(112, 68, 43, .035) 48%, transparent 72%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .rs-hero {
+    background:
+      radial-gradient(ellipse 92% 42% at 50% 27%, rgba(172, 116, 65, .19), transparent 72%),
+      radial-gradient(ellipse at 12% 75%, rgba(95, 43, 29, .18), transparent 65%),
+      linear-gradient(160deg, #090706 0%, #1a110c 54%, #0a0706 100%);
+  }
+  .rs-hero:before { opacity: .35; }
+  .rs-hero-aura { width: min(105%, 470px); }
+}
