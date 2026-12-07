@@ -353,7 +353,7 @@ button{font:inherit}
 .rt-last-word-copy p{max-width:410px;font-family:var(--font-cormorant),Georgia,serif;font-size:22px;line-height:1.3;color:#c5b49d}
 .rt-last-word-copy>a{display:inline-flex;align-items:center;gap:12px;margin-top:25px;padding:16px 20px;background:var(--rt-gold);color:#17100a!important;font-size:7px;letter-spacing:.18em}
 .rt-last-word-mark{position:absolute;right:7vw;bottom:-145px;font-family:var(--font-cormorant),Georgia,serif;font-size:470px;line-height:1;color:rgba(221,184,134,.1);pointer-events:none}
-.rt-footer{position:relative;padding:88px 8vw 26px;background:#070504 url('/images/rt-house.webp') center/cover no-repeat;isolation:isolate}
+.rt-footer{position:relative;padding:88px 8vw 26px;background:#070504;isolation:isolate}
 .rt-footer:before{content:"";position:absolute;z-index:-1;inset:0;background:rgba(6,4,3,.91)}
 .rt-footer-top{display:grid;grid-template-columns:.8fr 1.5fr .7fr .7fr;gap:5vw;padding-bottom:70px}
 .rt-footer-mark{display:flex;flex-direction:column;align-items:flex-start;width:max-content}
@@ -447,4 +447,24 @@ button{font:inherit}
 }
 @media(prefers-reduced-motion:reduce){
  .rt-editorial *, .rt-editorial *:before,.rt-editorial *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* RT story page is intentionally type-led: no additional photography. */
+.rs-story-text-only .rs-story-story-copy {
+  min-height: min(780px, 100svh);
+  width: 100%;
+}
+.rs-story-text-only .story-route-signoff {
+  background: #eee8dd;
+  color: #211b16;
+}
+.rs-story-text-only .story-route-signoff > span {
+  color: #92724f;
+}
+.rs-story-text-only .story-route-signoff h2 {
+  color: #211b16;
+}
+.rs-story-text-only .story-route-signoff h2 em {
+  color: #997850;
 }

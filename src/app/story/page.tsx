@@ -11,7 +11,7 @@ export default function StoryPage() {
   return (
     <PageWrapper>
       <main className="inner-route story-route rs-story-text-only">
-        <section className="story-route-copy-only">
+        <section className="story-route-copy rs-story-story-copy">
           <span className="eyebrow">THE HOUSE OF RT · PAKISTAN</span>
           <h1>More than<br />a fragrance.<br /><em>A feeling.</em></h1>
           <p>RT Perfumes was born from a simple belief — fragrance is a personal language. One that speaks quietly, but stays with you.</p>
