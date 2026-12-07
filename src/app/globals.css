@@ -6,11 +6,11 @@
   --color-champagne: #e2c396;
   --color-rose-gold: #c39a62;
   --font-display: var(--font-cormorant);
-  --font-body: var(--font-dm-sans);
+  --font-body: var(--font-jost);
 }
 .label{display:inline-block;color:var(--gold-pale);font-size:8px;letter-spacing:.24em;text-transform:uppercase}
 
-:root{--night:#090706;--night-2:#100b08;--paper:#e9ddca;--paper-dim:#c2b29d;--gold:#c39a62;--gold-pale:#e2c396;--wine:#5b1720;--line:rgba(207,169,119,.27);--display:var(--font-cormorant);--ui:var(--font-dm-sans)}
+:root{--night:#090706;--night-2:#100b08;--paper:#e9ddca;--paper-dim:#c2b29d;--gold:#c39a62;--gold-pale:#e2c396;--wine:#5b1720;--line:rgba(207,169,119,.27);--display:var(--font-cormorant);--ui:var(--font-jost)}
 *{box-sizing:border-box}
 html{background:var(--night);scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--night);color:var(--paper);font-family:var(--ui),Arial,sans-serif}
@@ -516,4 +516,184 @@ button{font:inherit}
   .detail-gallery, .detail-main-image, .product-detail-image { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
   .detail-copy h1, .product-detail-copy h1 { font-size: clamp(56px, 13vw, 80px); }
   .faq-route, .faq-page { padding: 75px 7vw; }
+}
+
+
+/* RT Perfumes — one consistent editorial type system */
+:root {
+  --rt-type-display: var(--font-cormorant), Georgia, serif;
+  --rt-type-mark: var(--font-italiana), Georgia, serif;
+  --rt-type-ui: var(--font-jost), Arial, sans-serif;
+}
+html, body {
+  font-family: var(--rt-type-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.label, .eyebrow {
+  font-family: var(--rt-type-ui);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .17em;
+  line-height: 1.5;
+}
+.inner-route {
+  font-family: var(--rt-type-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.inner-route h1,
+.inner-route h2,
+.inner-route h3 {
+  font-family: var(--rt-type-display);
+  font-weight: 300;
+  text-wrap: balance;
+  font-kerning: normal;
+}
+.inner-hero-copy h1 {
+  font-size: clamp(76px, 8.8vw, 116px);
+  line-height: .86;
+  letter-spacing: -.035em;
+}
+.inner-hero-copy p,
+.catalogue-route-heading p,
+.collection-route-head p,
+.catalogue-info p,
+.route-product-copy p,
+.catalogue-note p,
+.detail-copy > p,
+.detail-facts p,
+.story-route-copy p,
+.contact-route-hero p,
+.contact-route-details p {
+  font-family: var(--rt-type-ui);
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 300;
+  line-height: 1.72;
+  letter-spacing: .005em;
+}
+.inner-hero-index,
+.catalogue-route-heading span,
+.collection-route-head span,
+.catalogue-image > span,
+.catalogue-info .eyebrow,
+.catalogue-note span,
+.detail-back,
+.detail-image span,
+.detail-copy .eyebrow,
+.detail-facts span,
+.contact-route-details > div > span,
+.story-route-copy > span,
+.story-route-signoff > span {
+  font-family: var(--rt-type-ui);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+.catalogue-info h2,
+.route-product-copy h2 {
+  font-size: clamp(68px, 7.1vw, 94px);
+  line-height: .86;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.catalogue-detail,
+.catalogue-note a,
+.detail-enquire,
+.contact-route-hero > a,
+.story-route-copy > a {
+  font-family: var(--rt-type-ui);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .13em;
+}
+.story-route-copy h1 {
+  font-family: var(--rt-type-display);
+  font-size: clamp(82px, 9.5vw, 122px);
+  line-height: .88;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.story-route-signoff h2 {
+  font-family: var(--rt-type-display);
+  font-size: clamp(64px, 7vw, 94px);
+  line-height: .92;
+  letter-spacing: -.035em;
+}
+.contact-route-hero h1 {
+  font-family: var(--rt-type-display);
+  font-size: clamp(78px, 9vw, 116px);
+  line-height: .88;
+  letter-spacing: -.04em;
+}
+.contact-route-details h2 {
+  font-family: var(--rt-type-display);
+  font-size: clamp(38px, 4vw, 52px);
+  font-weight: 300;
+  letter-spacing: -.025em;
+}
+.detail-copy h1 {
+  font-family: var(--rt-type-display);
+  font-size: clamp(68px, 7vw, 94px);
+  line-height: .88;
+  letter-spacing: -.04em;
+}
+.detail-copy > small {
+  font-family: var(--rt-type-ui);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.detail-image > span,
+.inner-hero-index {
+  font-size: 9px;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .inner-hero-copy h1 { font-size: clamp(72px, 8.5vw, 98px); }
+  .catalogue-info h2, .route-product-copy h2 { font-size: clamp(64px, 7vw, 82px); }
+  .story-route-copy h1 { font-size: clamp(76px, 9vw, 102px); }
+  .contact-route-hero h1 { font-size: clamp(72px, 8.8vw, 100px); }
+}
+@media (max-width: 767px) {
+  .label, .eyebrow { font-size: 9px; letter-spacing: .14em; }
+  .inner-hero-copy h1 { font-size: clamp(60px, 12.8vw, 84px); line-height: .9; }
+  .inner-hero-copy p { font-size: 16px; line-height: 1.65; }
+  .catalogue-route-heading span, .collection-route-head span,
+  .catalogue-info .eyebrow, .catalogue-note span,
+  .inner-hero-index, .contact-route-details > div > span,
+  .story-route-copy > span, .story-route-signoff > span { font-size: 9px; }
+  .catalogue-info h2, .route-product-copy h2 {
+    font-size: clamp(58px, 12vw, 76px);
+    line-height: .9;
+    letter-spacing: -.03em;
+  }
+  .catalogue-info p, .route-product-copy p,
+  .catalogue-route-heading p, .collection-route-head p,
+  .catalogue-note p, .detail-copy > p, .detail-facts p,
+  .story-route-copy p, .contact-route-hero p, .contact-route-details p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .catalogue-detail, .catalogue-note a, .detail-enquire,
+  .contact-route-hero > a, .story-route-copy > a { font-size: 9px; }
+  .story-route-copy h1 {
+    font-size: clamp(64px, 13.2vw, 88px);
+    line-height: .9;
+  }
+  .story-route-signoff h2 {
+    font-size: clamp(52px, 10.7vw, 72px);
+    line-height: .94;
+  }
+  .contact-route-hero h1 {
+    font-size: clamp(62px, 13vw, 88px);
+    line-height: .92;
+  }
+  .contact-route-details h2 { font-size: 39px; }
+  .detail-copy h1 {
+    font-size: clamp(58px, 12.5vw, 80px);
+    line-height: .9;
+  }
+  .detail-back { font-size: 9px; }
+  .detail-copy > small { font-size: 12px; }
 }

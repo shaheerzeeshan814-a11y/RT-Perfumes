@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap');
-
 .rt-solenne {
   --rs-bg: #151311;
   --rs-fg: #eee5d6;
@@ -7,9 +5,9 @@
   --rs-line: rgba(204,176,135,.27);
   --rs-light: #eee8dd;
   --rs-dark: #211b16;
-  --rs-display: 'Cormorant Garamond', Georgia, serif;
-  --rs-mark: 'Italiana', Georgia, serif;
-  --rs-ui: 'Jost', Arial, sans-serif;
+  --rs-display: var(--font-cormorant), Georgia, serif;
+  --rs-mark: var(--font-italiana), Georgia, serif;
+  --rs-ui: var(--font-jost), Arial, sans-serif;
   overflow: clip;
   background: var(--rs-bg);
   color: var(--rs-fg);
@@ -612,4 +610,202 @@
   .rs-footer-links { gap: 17px 23px; margin: 36px 0 24px; }
   .rs-footer-bottom { display: grid; grid-template-columns: 1fr auto; gap: 11px; font-size: 5px; }
   .rs-footer-bottom span:nth-child(2) { display: none; }
+}
+
+
+/* Refined RT editorial typography */
+.rt-solenne {
+  font-family: var(--rs-ui);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.rt-solenne h1, .rt-solenne h2, .rt-solenne h3 {
+  font-family: var(--rs-display);
+  font-weight: 300;
+  font-kerning: normal;
+  text-wrap: balance;
+}
+.rt-solenne .rs-eyebrow {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  line-height: 1.55;
+}
+.rt-solenne .rs-nav-left a,
+.rt-solenne .rs-nav-right a {
+  font-family: var(--rs-ui);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .14em;
+}
+.rt-solenne .rs-wordmark span,
+.rt-solenne .rs-footer-wordmark span {
+  font-family: var(--rs-mark);
+}
+.rt-solenne .rs-wordmark small,
+.rt-solenne .rs-footer-wordmark small {
+  font-size: 8px;
+  letter-spacing: .32em;
+}
+.rt-solenne .rs-hero-topline,
+.rt-solenne .rs-hero-bottom {
+  font-size: 9px;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+.rt-solenne .rs-hero-title {
+  font-family: var(--rs-display);
+  font-size: clamp(108px, 11vw, 158px);
+  font-weight: 300;
+  line-height: .78;
+  letter-spacing: -.035em;
+}
+.rt-solenne .rs-hero-subtitle {
+  font-size: .43em;
+  font-weight: 400;
+  letter-spacing: .22em;
+  line-height: .95;
+}
+.rt-solenne .rs-hero-italic {
+  font-family: var(--rs-display);
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.16;
+  letter-spacing: -.015em;
+}
+.rt-solenne .rs-hero-support,
+.rt-solenne .rs-collection-heading p,
+.rt-solenne .rs-feature-story,
+.rt-solenne .rs-house-copy p:not(.rs-house-quote),
+.rt-solenne .rs-discovery-copy p,
+.rt-solenne .rs-contact p {
+  font-family: var(--rs-ui);
+  font-size: clamp(15px, 1.12vw, 17px);
+  font-weight: 300;
+  line-height: 1.72;
+  letter-spacing: .005em;
+}
+.rt-solenne .rs-hero-cta,
+.rt-solenne .rs-hero-edition,
+.rt-solenne .rs-product-category,
+.rt-solenne .rs-product-availability,
+.rt-solenne .rs-feature-bottom > a,
+.rt-solenne .rs-note-tier span,
+.rt-solenne .rs-ingredients-top,
+.rt-solenne .rs-house-panel-label,
+.rt-solenne .rs-discovery-copy .rs-eyebrow,
+.rt-solenne .rs-contact-link,
+.rt-solenne .rs-footer-links a,
+.rt-solenne .rs-footer-bottom {
+  font-family: var(--rs-ui);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  line-height: 1.55;
+}
+.rt-solenne .rs-section-label,
+.rt-solenne .rs-product-serial,
+.rt-solenne .rs-feature-image-caption,
+.rt-solenne .rs-note-tier small,
+.rt-solenne .rs-image-note,
+.rt-solenne .rs-hero-photo-label,
+.rt-solenne .rs-hero-index {
+  font-size: 9px;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+.rt-solenne .rs-collection-heading h2 {
+  font-size: clamp(58px, 6.3vw, 86px);
+  line-height: .9;
+  letter-spacing: -.035em;
+}
+.rt-solenne .rs-product-name-line h3 {
+  font-size: clamp(34px, 3.4vw, 46px);
+  line-height: .98;
+  letter-spacing: -.02em;
+}
+.rt-solenne .rs-product-name-line p {
+  font-family: var(--rs-ui);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.rt-solenne .rs-feature-copy h2,
+.rt-solenne .rs-discovery-copy h2 {
+  font-size: clamp(68px, 7.5vw, 104px);
+  line-height: .86;
+  letter-spacing: -.04em;
+}
+.rt-solenne .rs-ingredient-word {
+  font-size: clamp(48px, 6.2vw, 88px);
+  line-height: .98;
+  letter-spacing: -.02em;
+}
+.rt-solenne .rs-house-copy h2 {
+  font-size: clamp(64px, 7.4vw, 100px);
+  line-height: .86;
+  letter-spacing: -.04em;
+}
+.rt-solenne .rs-contact h2 {
+  font-size: clamp(62px, 7.2vw, 96px);
+  line-height: .92;
+  letter-spacing: -.035em;
+}
+.rt-solenne .rs-footer > p {
+  font-size: 19px;
+  line-height: 1.3;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .rt-solenne .rs-nav-left a,
+  .rt-solenne .rs-nav-right a { font-size: 9px; }
+  .rt-solenne .rs-hero-title { font-size: clamp(92px, 10vw, 124px); }
+  .rt-solenne .rs-hero-subtitle { font-size: .4em; letter-spacing: .18em; }
+  .rt-solenne .rs-hero-support,
+  .rt-solenne .rs-feature-story,
+  .rt-solenne .rs-house-copy p:not(.rs-house-quote),
+  .rt-solenne .rs-discovery-copy p,
+  .rt-solenne .rs-contact p { font-size: 15px; }
+}
+@media (max-width: 767px) {
+  .rt-solenne .rs-eyebrow { font-size: 9px; letter-spacing: .14em; }
+  .rt-solenne .rs-hero-topline,
+  .rt-solenne .rs-hero-bottom { font-size: 8px; letter-spacing: .12em; }
+  .rt-solenne .rs-hero-title {
+    font-size: clamp(68px, 17vw, 98px);
+    line-height: .84;
+    letter-spacing: -.025em;
+  }
+  .rt-solenne .rs-hero-subtitle { font-size: .42em; letter-spacing: .16em; }
+  .rt-solenne .rs-hero-italic { font-size: clamp(22px, 5.8vw, 26px); }
+  .rt-solenne .rs-hero-support {
+    max-width: 330px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .rt-solenne .rs-hero-cta { font-size: 9px; letter-spacing: .11em; }
+  .rt-solenne .rs-hero-edition { font-size: 8px; letter-spacing: .1em; }
+  .rt-solenne .rs-hero-photo-label,
+  .rt-solenne .rs-hero-index,
+  .rt-solenne .rs-product-serial,
+  .rt-solenne .rs-product-category,
+  .rt-solenne .rs-product-availability,
+  .rt-solenne .rs-ingredients-top,
+  .rt-solenne .rs-footer-bottom { font-size: 8px; }
+  .rt-solenne .rs-manifesto-copy p { font-size: clamp(25px, 6.2vw, 29px); }
+  .rt-solenne .rs-collection-heading h2 { font-size: clamp(50px, 12vw, 64px); }
+  .rt-solenne .rs-collection-heading p { font-size: 15px; line-height: 1.65; }
+  .rt-solenne .rs-product-name-line h3 { font-size: clamp(31px, 8.2vw, 39px); }
+  .rt-solenne .rs-product-name-line p { font-size: 14px; }
+  .rt-solenne .rs-feature-copy h2,
+  .rt-solenne .rs-discovery-copy h2 { font-size: clamp(64px, 15vw, 82px); }
+  .rt-solenne .rs-feature-story,
+  .rt-solenne .rs-house-copy p:not(.rs-house-quote),
+  .rt-solenne .rs-discovery-copy p,
+  .rt-solenne .rs-contact p { font-size: 15px; line-height: 1.7; }
+  .rt-solenne .rs-house-copy h2 { font-size: clamp(60px, 14.5vw, 78px); }
+  .rt-solenne .rs-ingredient-word { font-size: clamp(48px, 13vw, 58px); }
+  .rt-solenne .rs-contact h2 { font-size: clamp(56px, 13.5vw, 70px); }
+  .rt-solenne .rs-footer-links a { font-size: 9px; }
 }

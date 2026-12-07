@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans, Italiana, Jost } from "next/font/google";
+import { Cormorant_Garamond, Italiana, Jost } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 
@@ -10,7 +10,6 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
   display: "swap",
 });
-const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 const italiana = Italiana({ variable: "--font-italiana", subsets: ["latin"], weight: "400", display: "swap" });
 const jost = Jost({ variable: "--font-jost", subsets: ["latin"], weight: ["300", "400"], display: "swap" });
 
@@ -46,7 +45,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <LenisProvider>
-      <html lang="en" className={cormorant.variable + " " + dmSans.variable + " " + italiana.variable + " " + jost.variable}>
+      <html lang="en" className={cormorant.variable + " " + italiana.variable + " " + jost.variable}>
         <body className="min-h-full flex flex-col bg-obsidian text-ivory">{children}</body>
       </html>
     </LenisProvider>
