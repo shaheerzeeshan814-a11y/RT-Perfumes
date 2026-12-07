@@ -229,16 +229,6 @@ export default function CinematicHome() {
         </div>
       </section>
 
-      <section className="rs-ingredients" aria-label="The language of fragrance">
-        <div className="rs-ingredients-top"><span>SENSORY IMPRESSIONS</span><span>DEPTH / WARMTH / PRESENCE</span></div>
-        <div className="rs-ingredient-words">
-          <span className="rs-ingredient-word">Depth</span><i />
-          <span className="rs-ingredient-word">Warmth</span><i />
-          <span className="rs-ingredient-word">Presence</span>
-        </div>
-        <span className="rs-ingredients-watermark" aria-hidden="true">RT</span>
-      </section>
-
       <section className="rs-house" id="house">
         <div className="rs-house-copy rs-reveal">
           <span className="rs-eyebrow">THE HOUSE</span>
