@@ -1,77 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, Italiana, Jost } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 
+const italiana = Italiana({ variable: "--font-italiana", subsets: ["latin"], weight: "400", display: "swap" });
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
   display: "swap",
 });
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const jost = Jost({ variable: "--font-jost", subsets: ["latin"], weight: ["300", "400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s — RT Perfumes",
-    default: "RT Perfumes — Where Elegance Becomes Identity",
-  },
-  description:
-    "RT Perfumes — Luxury fragrances from Pakistan. Where elegance becomes identity. Discover our collections and order via WhatsApp.",
+  title: { template: "%s — RT Perfumes", default: "RT Perfumes — Where Elegance Becomes Identity" },
+  description: "Discover RT Perfumes: a world of expressive fragrances, crafted to become your personal signature. Explore the collections and enquire directly via WhatsApp.",
   metadataBase: new URL("https://rt-perfumes.vercel.app"),
   alternates: { canonical: "https://rt-perfumes.vercel.app" },
   openGraph: {
     title: "RT Perfumes — Where Elegance Becomes Identity",
-    description:
-      "Luxury fragrances from Pakistan. Order via WhatsApp. Where elegance becomes identity.",
+    description: "A fragrance is a personal signature. Discover RT Perfumes.",
     type: "website",
     url: "https://rt-perfumes.vercel.app",
     siteName: "RT Perfumes",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "RT Perfumes",
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "RT Perfumes — Where Elegance Becomes Identity",
-    description: "Luxury fragrances. Order via WhatsApp in Pakistan.",
-    images: ["/og-image.jpg"],
-  },
+  twitter: { card: "summary_large_image", title: "RT Perfumes — Where Elegance Becomes Identity" },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#080706",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#100d0b", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <LenisProvider>
-      <html
-        lang="en"
-        className={`${cormorant.variable} ${dmSans.variable} h-full antialiased`}
-      >
-        <body className="min-h-full flex flex-col bg-obsidian text-ivory font-body selection:bg-rose-gold selection:text-obsidian">
-          {children}
-        </body>
+      <html lang="en" className={italiana.variable + " " + cormorant.variable + " " + jost.variable}>
+        <body className="min-h-full bg-obsidian text-ivory">{children}</body>
       </html>
     </LenisProvider>
   );
