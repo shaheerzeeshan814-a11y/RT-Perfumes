@@ -5,7 +5,6 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCTS } from "@/data/products";
-import { formatPricePKR } from "@/lib/utils";
 import { Link } from "@/components/ui/link";
 
 export function Bestsellers() {
@@ -34,13 +33,12 @@ export function Bestsellers() {
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1556228578-0d85b6f5fb36?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center opacity-[0.08] pointer-events-none" />
       <div className="max-w-[1200px] mx-auto px-6 lg:px-12 relative z-10">
         <div className="flex flex-col items-center justify-center text-center mb-20 lg:mb-32">
-          <span className="label mb-3 block">FEATURED — NOT A BESTSELLER LIST</span>
+          <span className="label mb-3 block">THE RT EDIT</span>
           <h2 className="font-display font-semibold italic tracking-tight leading-[1.05] text-champagne text-4xl lg:text-6xl leading-none mb-6">
-            Featured Fragrances
+            The signature collection
           </h2>
           <p className="text-sm text-champagne/60 max-w-[460px] mx-auto leading-relaxed">
-            RT Perfumes does not publish bestseller rankings until supplied by
-            the house. The selections below are featured placeholders.
+            Discover the signature fragrances from the house of RT.
           </p>
         </div>
 
@@ -52,18 +50,18 @@ export function Bestsellers() {
                   className="w-2 h-24 bg-gradient-to-b from-rose-gold via-transparent to-rose-gold"
                 />
                 <span className="text-xs font-body uppercase tracking-widest text-rose-gold">
-                  Featured placeholder
+                  THE HOUSE SELECTION
                 </span>
               </div>
               <h3 className="font-display font-semibold italic text-champagne text-2xl lg:text-3xl leading-tight">
                 {product.name}
               </h3>
               <p className="text-sm text-champagne/60 font-body leading-relaxed">
-                {product.fragranceFamily} · {product.sizes.map((s) => s.ml).join(" · ")}ml
+                Signature fragrance · {product.collection === "him" ? "For Him" : "For Her"}
               </p>
               <div className="mt-auto">
                 <span className="font-display font-semibold text-ivory text-lg">
-                  {formatPricePKR(product.sizes[0].price)} PKR
+                  Enquire for current pricing
                 </span>
                 <br />
                 <Link

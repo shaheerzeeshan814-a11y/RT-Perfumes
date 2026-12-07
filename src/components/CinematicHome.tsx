@@ -226,15 +226,15 @@ export default function CinematicHome() {
           <span className="rs-eyebrow">FEATURED SIGNATURE · FOR HIM</span>
           <h2>Day <em>By</em><br />Remvella</h2>
           <p className="rs-feature-story">A distinctive everyday signature, created for the moments that become your own. Confident in character and personal in expression, it is an invitation to leave a lasting impression.</p>
-          <div className="rs-notes-pyramid" aria-label="Official fragrance profile available on enquiry">
-            <div className="rs-note-tier"><span>THE OPENING</span><strong>First impression</strong><small>Ask RT for the official fragrance notes</small></div>
+          <div className="rs-notes-pyramid" aria-label="A fragrance in three impressions">
+            <div className="rs-note-tier"><span>THE OPENING</span><strong>First impression</strong></div>
             <div className="rs-note-rule" />
-            <div className="rs-note-tier"><span>THE HEART</span><strong>Personal signature</strong><small>Ask RT for the official fragrance notes</small></div>
+            <div className="rs-note-tier"><span>THE HEART</span><strong>Personal signature</strong></div>
             <div className="rs-note-rule" />
-            <div className="rs-note-tier"><span>THE LASTING TRAIL</span><strong><em>What remains.</em></strong><small>Ask RT for the official fragrance notes</small></div>
+            <div className="rs-note-tier"><span>THE LASTING TRAIL</span><strong><em>What remains.</em></strong></div>
           </div>
           <div className="rs-feature-bottom">
-            <span>Sizes & pricing confirmed directly</span>
+            <span>PERSONAL ENQUIRIES · PAKISTAN</span>
             <a href={enquiry("Day By Remvella")} target="_blank" rel="noreferrer">Discover Day By Remvella <ArrowUpRight size={14} /></a>
           </div>
         </div>

@@ -12,7 +12,7 @@ export function CollectionEditorialPage({collection,title,subtitle,image}:{colle
    <span className="inner-hero-index">{collection==="him"?"01":"02"} / THE COLLECTIONS</span>
   </section>
   <section className="collection-route-content">
-   <div className="collection-route-head"><span>THE SIGNATURES</span><p>A fragrance is personal. Explore the RT expression and enquire for its official details.</p></div>
+   <div className="collection-route-head"><span>THE SIGNATURES</span><p>A fragrance is personal. Discover the RT signature and find the expression that feels distinctly your own.</p></div>
    {item?<article className="collection-route-product"><div className="route-product-image"><img src={item.image} alt={item.name}/><span>{item.id.toUpperCase()}</span></div><div className="route-product-copy"><span className="eyebrow">{item.collection==="him"?"FOR HIM":"FOR HER"} · RT PERFUMES</span><h2>{item.name.split(" By ")[0]} <em>By</em><br/>{item.name.split(" By ")[1]}</h2><p>{item.description}</p><a href={enquiryWhatsAppUrl(item.name)} target="_blank" rel="noreferrer">ENQUIRE ABOUT THIS FRAGRANCE <ArrowUpRight size={15}/></a></div></article>:<p className="route-empty">New signatures are being added to this collection.</p>}
    <a className="route-back-link" href="/shop">VIEW THE FULL COLLECTION <ArrowUpRight size={14}/></a>
   </section>

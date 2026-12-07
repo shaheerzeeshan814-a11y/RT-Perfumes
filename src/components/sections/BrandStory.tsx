@@ -76,8 +76,7 @@ export function BrandStory() {
 
         <div className="mt-24 lg:mt-32 border-t border-white/5 pt-16 text-center">
           <p className="text-xs font-body uppercase tracking-widest text-champagne/40">
-            Editorial imagery — to be replaced with RT Perfumes brand
-            photography.
+            THE HOUSE OF RT · PAKISTAN
           </p>
         </div>
       </div>

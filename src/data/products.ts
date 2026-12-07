@@ -19,8 +19,8 @@ export const PRODUCTS: Product[] = [
     name: "Day By Remvella",
     collection: "him",
     slug: "day-by-remvella",
-    description: "A distinctive everyday signature from RT Perfumes. Enquire directly for the official fragrance profile, available sizes and current price.",
-    fragranceFamily: "Details on enquiry",
+    description: "A distinctive everyday signature from RT Perfumes, created for a confident and considered presence.",
+    fragranceFamily: "Signature fragrance",
     sizes: [],
     image: "/images/day-by-remvella.avif",
     gallery: ["/images/day-by-remvella.avif"],
@@ -32,8 +32,8 @@ export const PRODUCTS: Product[] = [
     name: "Coco By Remvella",
     collection: "her",
     slug: "coco-by-remvella",
-    description: "A softer expression of personal style from RT Perfumes. Enquire directly for the official fragrance profile, available sizes and current price.",
-    fragranceFamily: "Details on enquiry",
+    description: "A softer expression of personal style from RT Perfumes, defined by an elegant and expressive character.",
+    fragranceFamily: "Signature fragrance",
     sizes: [],
     image: "/images/coco-by-remvella.avif",
     gallery: ["/images/coco-by-remvella.avif"],
@@ -43,4 +43,5 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const PLACEHOLDER_NOTICE =
-  "Official fragrance notes, available sizes, prices and stock are confirmed directly by RT Perfumes during enquiry.";
+  "For fragrance details, sizes, pricing and availability, contact RT Perfumes directly.";
+
