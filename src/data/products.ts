@@ -5,11 +5,7 @@ export type Product = {
   slug: string;
   description: string;
   fragranceFamily: string;
-  notes?: {
-    top: string[];
-    middle: string[];
-    base: string[];
-  };
+  notes?: { top: string[]; middle: string[]; base: string[] };
   sizes: Array<{ ml: number; price: number }>;
   image: string;
   gallery: string[];
@@ -23,11 +19,11 @@ export const PRODUCTS: Product[] = [
     name: "Day By Remvella",
     collection: "him",
     slug: "day-by-remvella",
-    description: "A signature from the RT Perfumes collection. Enquire directly for the official fragrance profile, available sizes and current price.",
+    description: "A distinctive everyday signature from RT Perfumes. Enquire directly for the official fragrance profile, available sizes and current price.",
     fragranceFamily: "Details on enquiry",
     sizes: [],
-    image: "/images/rt-packaging.webp",
-    gallery: ["/images/rt-packaging.webp"],
+    image: "/images/day-by-remvella.webp",
+    gallery: ["/images/day-by-remvella.webp"],
     isPlaceholder: true,
     featured: true,
   },
@@ -36,11 +32,11 @@ export const PRODUCTS: Product[] = [
     name: "Coco By Remvella",
     collection: "her",
     slug: "coco-by-remvella",
-    description: "A signature from the RT Perfumes collection. Enquire directly for the official fragrance profile, available sizes and current price.",
+    description: "A softer expression of personal style from RT Perfumes. Enquire directly for the official fragrance profile, available sizes and current price.",
     fragranceFamily: "Details on enquiry",
     sizes: [],
-    image: "/images/rt-her.webp",
-    gallery: ["/images/rt-her.webp"],
+    image: "/images/coco-by-remvella.webp",
+    gallery: ["/images/coco-by-remvella.webp"],
     isPlaceholder: true,
     featured: true,
   },
