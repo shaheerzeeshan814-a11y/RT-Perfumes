@@ -176,11 +176,12 @@
   .rs-nav { height: 68px; grid-template-columns: 42px 1fr 42px; padding: 0 16px; }
   .rs-nav.is-scrolled { height: 62px; }
   .rs-menu-toggle { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; background: transparent; color: var(--rs-gold); }
-  .rs-nav-left, .rs-nav-right { display: none; }
+  .rs-nav-left { display: none; }
+  .rs-nav-right { display: flex; justify-content: flex-end; }
+  .rs-nav-right a:not(.rs-nav-whatsapp) { display: none; }
   .rs-wordmark { justify-self: center; }
   .rs-wordmark span { font-size: 36px; }
   .rs-wordmark small { padding-top: 6px; font-size: 6px; }
-  .rs-nav > .rs-nav-whatsapp { display: none; }
   .rs-mobile-menu { position: absolute; top: calc(100% + 6px); left: 10px; right: 10px; display: flex; flex-direction: column; padding: 10px 21px 14px; border: 1px solid var(--rs-line); background: rgba(16,14,12,.97); backdrop-filter: blur(20px); }
   .rs-mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(204,176,135,.14); color: var(--rs-fg); font-family: var(--rs-display); font-size: 22px; }
   .rs-mobile-menu a:last-child { border: 0; color: var(--rs-gold); }
