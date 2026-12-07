@@ -14,7 +14,7 @@ export default function HimPage() {
         collection="him"
         title="For him"
         subtitle="A distinctive signature for the moments that matter."
-        image="/images/day-by-remvella.webp"
+        image="/images/day-by-remvella.avif"
       />
     </PageWrapper>
   );

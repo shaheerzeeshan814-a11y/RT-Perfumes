@@ -19,7 +19,7 @@ const products = [
     name: "Day By Remvella",
     collection: "FOR HIM",
     description: "A distinctive everyday signature.",
-    image: "/images/day-by-remvella.webp",
+    image: "/images/day-by-remvella.avif",
     href: "/shop/day-by-remvella",
   },
   {
@@ -27,7 +27,7 @@ const products = [
     name: "Coco By Remvella",
     collection: "FOR HER",
     description: "A softer expression of personal style.",
-    image: "/images/coco-by-remvella.webp",
+    image: "/images/coco-by-remvella.avif",
     href: "/shop/coco-by-remvella",
   },
 ];
@@ -174,7 +174,7 @@ export default function CinematicHome() {
         <div className="rs-hero-visual" aria-label="Day By Remvella fragrance">
           <div className="rs-hero-aura" />
           <div className="rs-hero-ring" />
-          <img className="rs-hero-image" src="/images/day-by-remvella.webp" alt="Day By Remvella by RT Perfumes in amber glass" fetchPriority="high" />
+          <img className="rs-hero-image" src="/images/day-by-remvella.avif" alt="Day By Remvella by RT Perfumes in amber glass" fetchPriority="high" />
           <span className="rs-hero-photo-label">01 <i /> DAY BY REMVELLA</span>
         </div>
         <div className="rs-light-leak" />
@@ -218,7 +218,7 @@ export default function CinematicHome() {
 
       <section className="rs-feature" id="featured">
         <div className="rs-feature-visual">
-          <img src="/images/day-by-remvella.webp" alt="Day By Remvella perfume bottle" loading="lazy" />
+          <img src="/images/day-by-remvella.avif" alt="Day By Remvella perfume bottle" loading="lazy" />
           <div className="rs-feature-overlay" />
           <div className="rs-feature-image-caption"><span>RT / 001</span><span>DAY BY REMVELLA</span></div>
         </div>
@@ -268,7 +268,7 @@ export default function CinematicHome() {
 
       <section className="rs-discovery" id="discovery">
         <div className="rs-discovery-image">
-          <img src="/images/coco-by-remvella.webp" alt="Coco By Remvella by RT Perfumes" loading="lazy" />
+          <img src="/images/coco-by-remvella.avif" alt="Coco By Remvella by RT Perfumes" loading="lazy" />
           <span>COCO BY REMVELLA · THE FEMININE SIGNATURE</span>
         </div>
         <div className="rs-discovery-copy rs-reveal">

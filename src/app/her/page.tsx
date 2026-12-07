@@ -14,7 +14,7 @@ export default function HerPage() {
         collection="her"
         title="For her"
         subtitle="An expressive signature, composed with elegance."
-        image="/images/coco-by-remvella.webp"
+        image="/images/coco-by-remvella.avif"
       />
     </PageWrapper>
   );

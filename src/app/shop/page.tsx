@@ -13,7 +13,7 @@ export default function ShopPage() {
     <PageWrapper>
       <main className="inner-route">
         <section className="inner-hero shop-hero">
-          <img src="/images/day-by-remvella.webp" alt="Day By Remvella by RT Perfumes" />
+          <img src="/images/day-by-remvella.avif" alt="Day By Remvella by RT Perfumes" />
           <div className="inner-hero-shade" />
           <div className="inner-hero-copy">
             <span className="eyebrow">THE RT COLLECTION · 01 / 02</span>
