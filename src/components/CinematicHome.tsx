@@ -2,7 +2,7 @@
 
 import "./cinematic.css";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Menu, X, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Menu, X, MessageCircle } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/scroll";
 
 const WHATSAPP = "https://wa.me/923143004002?text=";
@@ -154,10 +154,10 @@ export default function CinematicHome() {
       </header>
 
       <section className="rs-hero" aria-labelledby="rs-hero-title">
-        <img className="rs-hero-image" src="/images/day-by-remvella.webp" alt="Day By Remvella by RT Perfumes" fetchPriority="high" />
-        <div className="rs-hero-overlay" />
-        <div className="rs-light-leak" />
-        <div className="rs-hero-topline"><span>THE HOUSE OF RT</span><span>FRAGRANCE / FORM / FEELING</span></div>
+        <div className="rs-hero-topline">
+          <span>THE HOUSE OF RT</span>
+          <span>FRAGRANCE / FORM / FEELING</span>
+        </div>
         <div className="rs-hero-copy">
           <span className="rs-eyebrow rs-hero-kicker"><i /> THE SIGNATURE COLLECTION</span>
           <h1 className="rs-hero-title" id="rs-hero-title" aria-label="RT Perfumes">
@@ -165,8 +165,19 @@ export default function CinematicHome() {
             <span className="rs-char-line rs-hero-subtitle">{Array.from("PERFUMES").map((c, i) => <span className="rs-char" key={i}>{c}</span>)}</span>
           </h1>
           <p className="rs-hero-italic">Where elegance becomes identity.</p>
-          <a className="rs-underlined-link" href="#collection">Discover the collection <ArrowDown size={13} /></a>
+          <p className="rs-hero-support">A fragrance is more than the final detail. It is the impression that stays.</p>
+          <div className="rs-hero-actions">
+            <a className="rs-hero-cta" href="#collection">Discover the collection <ArrowUpRight size={15} /></a>
+            <span className="rs-hero-edition"><i /> TWO DISTINCT SIGNATURES</span>
+          </div>
         </div>
+        <div className="rs-hero-visual" aria-label="Day By Remvella fragrance">
+          <div className="rs-hero-aura" />
+          <div className="rs-hero-ring" />
+          <img className="rs-hero-image" src="/images/day-by-remvella.webp" alt="Day By Remvella by RT Perfumes in amber glass" fetchPriority="high" />
+          <span className="rs-hero-photo-label">01 <i /> DAY BY REMVELLA</span>
+        </div>
+        <div className="rs-light-leak" />
         <span className="rs-hero-index">PAKISTAN <i /> RT / 001</span>
         <div className="rs-hero-bottom"><span>RT PERFUMES</span><span>MADE TO BE REMEMBERED</span><span>01 — 02</span></div>
       </section>
